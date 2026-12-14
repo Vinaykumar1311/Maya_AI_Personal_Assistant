@@ -4,7 +4,7 @@ Maya is a multi-agent Generative AI assistant. It reads a request, selects one
 specialist agent, runs the work and returns a cited answer. Six specialists, one
 orchestrator, real tools: Gemini, LangChain, LangGraph, Chroma, MCP and CrewAI.
 
-![Maya chat with the Weather Assistant](docs/screenshot-chat.png)
+
 
 ---
 
