@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from app.agents.calendar_agent import CalendarAgent
+from app.agents.desktop import DesktopAgent
 from app.agents.document import DocumentAgent
 from app.agents.general import GeneralAgent
 from app.agents.gmail import GmailAgent
@@ -32,7 +33,7 @@ from app.rag.store import RagStore
 from app.storage.db import Database
 from app.workflows.game_dev import GameWorkflow
 
-AGENT_ORDER = ["general", "study", "skill_map", "job", "weather", "document", "interview", "gmail", "calendar"]
+AGENT_ORDER = ["general", "desktop", "study", "skill_map", "job", "weather", "document", "interview", "gmail", "calendar"]
 
 
 @dataclass
@@ -77,6 +78,7 @@ def build_services(
 
     agents: dict[str, Any] = {
         "general": GeneralAgent(engine),
+        "desktop": DesktopAgent(engine),
         "study": StudyAgent(engine),
         "skill_map": SkillMapAgent(engine),
         "job": JobAgent(engine, search),

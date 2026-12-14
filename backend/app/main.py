@@ -13,6 +13,7 @@ from app import __version__
 from app.api import (
     routes_calendar,
     routes_chat,
+    routes_desktop,
     routes_documents,
     routes_gmail,
     routes_google,
@@ -64,6 +65,7 @@ def create_app() -> FastAPI:
         routes_system,
         routes_calendar,
         routes_chat,
+        routes_desktop,
         routes_documents,
         routes_gmail,
         routes_google,

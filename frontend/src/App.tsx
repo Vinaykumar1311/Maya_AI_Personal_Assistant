@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
+import { useVoiceController } from "./voice/useVoiceController";
+import { toSpeechText } from "./voice/speechText";
 import { api, ApiError, describeError } from "./api";
 import CalendarPanel from "./components/CalendarPanel";
+import VoiceSettingsPanel from "./components/VoiceSettingsPanel";
 import ChatView from "./components/ChatView";
 import DocumentPanel from "./components/DocumentPanel";
 import GmailPanel from "./components/GmailPanel";
@@ -33,6 +36,14 @@ export default function App() {
   const [drawer, setDrawer] = useState<DrawerTab | null>(null);
   const [busy, setBusy] = useState(false);
   const [banner, setBanner] = useState<string | null>(null);
+  const [lastInputWasVoice, setLastInputWasVoice] = useState(false);
+
+  const voice = useVoiceController({
+    onSubmit: (text) => {
+      setLastInputWasVoice(true);
+      void send(text);
+    },
+  });
 
   const refreshSettings = useCallback(async () => {
     try {
@@ -142,10 +153,33 @@ export default function App() {
   const agents = settings?.agents ?? [];
   const modelLabel = settings?.llm.find((entry) => entry.configured)?.model ?? "no model";
 
+  useEffect(() => {
+    if (busy || !lastInputWasVoice) return;
+    const last = [...messages].reverse().find((m) => m.role === "assistant");
+    if (!last) {
+      voice.resetError();
+      setLastInputWasVoice(false);
+      return;
+    }
+    if (last.error) {
+      voice.resetError();
+      setLastInputWasVoice(false);
+      return;
+    }
+    const spoken = toSpeechText(last.content);
+    if (!spoken) {
+      voice.resetError();
+      setLastInputWasVoice(false);
+      return;
+    }
+    voice.speakResponse(spoken);
+    setLastInputWasVoice(false);
+  }, [busy, messages, lastInputWasVoice, voice]);
+
   const openDrawer = (tab: DrawerTab) => setDrawer((current) => (current === tab ? null : tab));
 
   return (
-    <div className="flex h-screen overflow-hidden bg-ink-950">
+    <div className="flex h-screen overflow-hidden bg-ink-950" style={{background:"radial-gradient(900px 520px at 85% -10%, rgba(124, 58, 237, 0.28) 0%, transparent 60%), radial-gradient(1000px 620px at 8% -12%, rgba(34, 211, 238, 0.22) 0%, transparent 55%), linear-gradient(180deg, #05070f 0%, #04060d 60%)"}}>
       <Sidebar
         conversations={conversations}
         activeId={activeId}
@@ -156,7 +190,7 @@ export default function App() {
       />
 
       <main className="flex min-w-0 flex-1 flex-col">
-        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-ink-800 bg-ink-900/40 px-4 py-2.5 sm:px-5">
+        <header className="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-400/15 bg-ink-950/60 px-4 py-2.5 sm:px-5 backdrop-blur">
           <div className="flex items-center gap-2 md:hidden">
             <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-gradient-to-br from-maya-500 to-mint-400 text-xs font-bold text-ink-950">
               M
@@ -185,7 +219,7 @@ export default function App() {
                 onClick={() => openDrawer(tab)}
                 className={`rounded-lg px-2.5 py-1.5 text-xs transition ${
                   drawer === tab
-                    ? "bg-maya-500/20 text-maya-300"
+                    ? "bg-cyan-400/20 text-cyan-300"
                     : "text-mist-300 hover:bg-ink-800 hover:text-white"
                 }`}
               >
@@ -201,9 +235,15 @@ export default function App() {
           agentChoice={agentChoice}
           busy={busy}
           banner={banner}
+          voiceStatus={voice.state}
+          liveTranscript={voice.transcript}
+          voiceError={voice.error}
+          recognitionSupported={voice.recognitionSupported}
           onAgentChange={setAgentChoice}
           onSend={(text) => void send(text)}
           onDismissBanner={() => setBanner(null)}
+          onMicClick={voice.toggleMic}
+          onStopSpeaking={voice.stopSpeaking}
         />
       </main>
 
@@ -219,6 +259,7 @@ export default function App() {
             {drawer === "mcp" && <McpPanel />}
             {drawer === "workflow" && <WorkflowPanel />}
             {drawer === "settings" && <SettingsPanel settings={settings} onRefresh={() => void refreshSettings()} />}
+            {drawer === "voice" && <VoiceSettingsPanel settings={voice.settings} />}
           </Drawer>
         </div>
       )}

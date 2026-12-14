@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export type DrawerTab = "documents" | "gmail" | "calendar" | "mcp" | "workflow" | "settings";
+export type DrawerTab = "documents" | "gmail" | "calendar" | "mcp" | "workflow" | "settings" | "voice";
 
 const TABS: { id: DrawerTab; label: string }[] = [
   { id: "documents", label: "Documents" },
@@ -9,6 +9,7 @@ const TABS: { id: DrawerTab; label: string }[] = [
   { id: "mcp", label: "MCP tools" },
   { id: "workflow", label: "Game workflow" },
   { id: "settings", label: "Settings" },
+  { id: "voice", label: "Voice" },
 ];
 
 type Props = {
@@ -20,7 +21,7 @@ type Props = {
 
 export default function Drawer({ tab, onTab, onClose, children }: Props) {
   return (
-    <aside className="flex h-full w-full max-w-md shrink-0 flex-col border-l border-ink-800 bg-ink-900 shadow-2xl shadow-black/50">
+    <aside className="flex h-full w-full max-w-md shrink-0 flex-col border-l border-cyan-400/15 bg-ink-950/90 shadow-2xl shadow-black/50 backdrop-blur">
       <div className="flex items-center justify-between border-b border-ink-800 px-4 py-3">
         <div className="flex flex-wrap gap-1">
           {TABS.map((item) => (
@@ -28,7 +29,7 @@ export default function Drawer({ tab, onTab, onClose, children }: Props) {
               key={item.id}
               onClick={() => onTab(item.id)}
               className={`rounded-md px-2.5 py-1 text-[11px] font-medium transition ${
-                tab === item.id ? "bg-ink-700 text-white" : "text-mist-400 hover:text-mist-200"
+                tab === item.id ? "bg-cyan-400/20 text-cyan-300" : "text-mist-400 hover:text-mist-200"
               }`}
             >
               {item.label}

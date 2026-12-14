@@ -52,3 +52,5 @@ Thumbs.db
 
 # Logs
 *.log
+frontend/tsconfig.tsbuildinfo
+PHASE_12_REPORT.md

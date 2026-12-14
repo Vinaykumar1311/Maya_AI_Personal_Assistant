@@ -51,3 +51,16 @@ class McpAskRequest(BaseModel):
 
 class WorkflowRequest(BaseModel):
     idea: str = Field(min_length=3, max_length=500)
+
+
+class DesktopOpenApplicationRequest(BaseModel):
+    app_name: str | None = Field(default=None, description="Application name to open.")
+    application: str | None = Field(default=None, description="Alias for app_name.")
+    name: str | None = Field(default=None, description="Alias for app_name.")
+    app: str | None = Field(default=None, description="Alias for app_name.")
+
+
+class DesktopOpenWebsiteRequest(BaseModel):
+    url: str | None = Field(default=None, description="Website URL or name to open.")
+    website: str | None = Field(default=None, description="Alias for url.")
+    link: str | None = Field(default=None, description="Alias for url.")

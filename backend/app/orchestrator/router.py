@@ -117,6 +117,15 @@ RULES: tuple[Rule, ...] = (
         weight=3,
     ),
     Rule(
+        "desktop",
+        re.compile(
+            r"\b(?:open|launch|start|visit|go to)\b",
+            re.IGNORECASE,
+        ),
+        "The request asks to open an application or website.",
+        weight=2,
+    ),
+    Rule(
         "study",
         re.compile(
             r"\b(?:explain|what is|what are|how does|how do|why does|define|teach me"
