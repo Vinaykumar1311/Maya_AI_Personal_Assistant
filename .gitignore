@@ -1,0 +1,54 @@
+# Secrets and local state — never commit.
+.env
+.env.*
+!.env.example
+
+# Google OAuth secrets and tokens — never commit.
+credentials.json
+credentials*.json
+client_secret*.json
+token.json
+token*.json
+data/google/
+
+# Databases and generated data
+data/
+*.db
+*.sqlite3
+*.sqlite
+uploads/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.pytest-tmp/
+*.egg-info/
+.ruff_cache/
+
+# Frontend
+node_modules/
+frontend/dist/
+frontend/.vite/
+
+# Generated game workflow files
+workspace/
+
+# Model and tool caches
+.cache/
+huggingface/
+chroma/
+
+# Tool metadata
+.freebuff/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -1,0 +1,4 @@
+# Optional multi-agent workflow dependencies.
+# Install after requirements.txt if you want the CrewAI game workflow:
+#   pip install -r requirements-crewai.txt
+crewai>=1.0

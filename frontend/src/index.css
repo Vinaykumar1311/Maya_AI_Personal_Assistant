@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ink-950: #070b12;
+  --color-ink-900: #0b111b;
+  --color-ink-850: #101826;
+  --color-ink-800: #151f30;
+  --color-ink-700: #1d2a3f;
+  --color-ink-600: #2a3b55;
+  --color-mist-400: #8ea3bf;
+  --color-mist-300: #b3c3d8;
+  --color-mist-200: #d7e1ee;
+  --color-maya-500: #5b8cff;
+  --color-maya-400: #7ba6ff;
+  --color-maya-300: #a5c2ff;
+  --color-mint-400: #4fd1b0;
+  --color-amber-soft: #f0b866;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-ink-950);
+  color: var(--color-mist-200);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-600) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: var(--color-ink-600);
+  border-radius: 999px;
+}
+
+.maya-grid-bg {
+  background-image:
+    radial-gradient(circle at 15% 0%, rgba(91, 140, 255, 0.12), transparent 45%),
+    radial-gradient(circle at 85% 100%, rgba(79, 209, 176, 0.08), transparent 40%);
+}

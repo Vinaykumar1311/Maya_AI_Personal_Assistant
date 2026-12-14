@@ -1,0 +1,14 @@
+{
+  "servers": [
+    {
+      "name": "maya-tools",
+      "description": "Local demo server: current time, safe calculator and word statistics.",
+      "command": "${PYTHON}",
+      "args": ["-m", "app.mcp_client.demo_server"],
+      "cwd": "${BACKEND_DIR}",
+      "env": {
+        "PYTHONPATH": "${BACKEND_DIR}"
+      }
+    }
+  ]
+}
